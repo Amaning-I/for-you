@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#4ec3f7" />
+  <meta name="theme-color" content="#1b2a4a" />
   <meta name="description" content="A colorful Christmas surprise for Caroline." />
   <title>Merry Christmas, Caroline</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='36' r='18' fill='%23e53935'/><rect x='28' y='10' width='8' height='14' rx='2' fill='%23ffd54f'/></svg>" />
@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sky-top: #59c8ff;
-      --sky-mid: #8ad8ff;
+      --sky-top: #1b2a4a;
+      --sky-mid: #2e4a7a;
       --snow: #f7fbff;
       --red: #e53935;
       --gold: #ffd54f;
@@ -29,6 +29,7 @@
       font-family: "Nunito", system-ui, sans-serif;
       color: var(--ink);
       background: var(--sky-top);
+      color: #fff6e8;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -37,19 +38,44 @@
       inset: 0;
       overflow: hidden;
       background:
-        radial-gradient(circle at 18% 16%, rgba(255,255,255,0.7), transparent 18%),
-        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, #d9f3ff 78%, #f4fbff 100%);
+        radial-gradient(circle at 78% 12%, rgba(255, 236, 179, 0.35), transparent 22%),
+        radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.12), transparent 16%),
+        linear-gradient(180deg, #0f1c33 0%, var(--sky-top) 28%, var(--sky-mid) 58%, #4a6fa5 82%, #8fb8d8 100%);
     }
 
-    .sun {
+    .stars, .stars::before, .stars::after {
       position: absolute;
-      top: 7%;
-      right: 10%;
-      width: 72px;
-      height: 72px;
+      inset: 0;
+      content: "";
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1.5px 1.5px at 30% 12%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 55% 18%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 72% 10%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2px 2px at 88% 22%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 18% 35%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 42% 28%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 66% 32%, rgba(255,255,255,0.55), transparent);
+      animation: twinkleStars 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .stars::before { opacity: 0.7; transform: translateY(8px); }
+    .stars::after { opacity: 0.5; transform: translateY(16px); }
+
+    @keyframes twinkleStars {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
+    }
+
+    .moon {
+      position: absolute;
+      top: 8%;
+      right: 11%;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: #ffe082;
-      box-shadow: 0 0 0 14px rgba(255, 224, 130, 0.28), 0 0 50px 18px rgba(255, 213, 79, 0.45);
+      background: #fff8e1;
+      box-shadow: 0 0 28px 10px rgba(255, 248, 225, 0.35);
       animation: bob 3.4s ease-in-out infinite;
     }
 
@@ -66,7 +92,7 @@
       background: #fff;
       border-radius: 50%;
     }
-    .c1 { width: 120px; height: 38px; top: 14%; left: -20%; animation: drift 22s linear infinite; }
+    .c1 { width: 120px; height: 38px; top: 14%; left: -20%; opacity: 0.55; animation: drift 22s linear infinite; }
     .c1::before { width: 54px; height: 54px; top: -28px; left: 18px; }
     .c1::after { width: 42px; height: 42px; top: -20px; left: 58px; }
     .c2 { width: 90px; height: 30px; top: 22%; left: 40%; animation: drift 28s linear infinite reverse; }
@@ -94,13 +120,43 @@
       bottom: 0;
       border-radius: 50% 50% 0 0;
     }
-    .h-back { left: 0; width: 70%; height: 78%; background: #7ed37a; }
-    .h-mid { right: 0; width: 68%; height: 70%; background: #5ec46a; }
-    .h-front { left: 18%; width: 80%; height: 52%; background: #f4fbff; }
+    .h-back { left: 0; width: 70%; height: 78%; background: #2d6b52; }
+    .h-mid { right: 0; width: 68%; height: 70%; background: #245a45; }
+    .h-front { left: 18%; width: 80%; height: 52%; background: #e8f4ff; }
+
+    .trees {
+      position: absolute;
+      bottom: 24%;
+      left: 0;
+      right: 0;
+      height: 90px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .tree-mini {
+      position: absolute;
+      bottom: 0;
+      width: 0; height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 44px solid #1b5e3b;
+    }
+    .tree-mini::after {
+      content: "";
+      position: absolute;
+      left: -14px; top: 14px;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-bottom: 34px solid #247048;
+    }
+    .t1 { left: 22%; }
+    .t2 { left: 38%; transform: scale(0.85); }
+    .t3 { right: 26%; }
+    .t4 { right: 14%; transform: scale(1.1); }
 
     .house {
       position: absolute;
-      bottom: 28%;
+      bottom: 22%;
       width: 78px;
       z-index: 2;
     }
@@ -150,41 +206,49 @@
 
     .sleigh-track {
       position: absolute;
-      top: 16%;
+      top: 14%;
       left: 0;
       width: 100%;
-      height: 150px;
-      z-index: 5;
+      height: 130px;
+      z-index: 7;
       pointer-events: none;
+      overflow: visible;
     }
 
     .sleigh {
       position: absolute;
-      top: 0;
+      top: 8px;
       left: 0;
-      width: min(340px, 94vw);
-      transform: translateX(-130%);
-      filter: drop-shadow(0 10px 8px rgba(22, 50, 79, 0.18));
+      width: min(270px, 58vw);
+      transform: translateX(-8vw) translateY(0);
+      filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.28));
     }
 
+    .sleigh svg { display: block; width: 100%; height: auto; }
+
     body.ready .sleigh {
-      animation: fly 8.5s linear infinite;
+      animation: fly 10s linear infinite;
     }
 
     @keyframes fly {
-      0% { transform: translateX(-120%) translateY(18px) rotate(-4deg); }
-      25% { transform: translateX(20vw) translateY(-8px) rotate(2deg); }
-      50% { transform: translateX(48vw) translateY(10px) rotate(-2deg); }
-      75% { transform: translateX(78vw) translateY(-12px) rotate(3deg); }
-      100% { transform: translateX(120vw) translateY(8px) rotate(-3deg); }
+      0% { transform: translateX(-12vw) translateY(10px) rotate(-2deg); }
+      20% { transform: translateX(18vw) translateY(-6px) rotate(1deg); }
+      45% { transform: translateX(42vw) translateY(8px) rotate(-1deg); }
+      70% { transform: translateX(66vw) translateY(-4px) rotate(1deg); }
+      100% { transform: translateX(108vw) translateY(6px) rotate(-1deg); }
     }
 
     .gift {
       position: absolute;
       width: 28px;
       height: 28px;
-      z-index: 3;
-      animation: drop 5.5s ease-in infinite;
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.ready .gift {
+      animation: drop 4.8s ease-in infinite;
     }
     .g1 { left: 18%; animation-delay: 0.4s; }
     .g2 { left: 46%; animation-delay: 1.8s; }
@@ -193,7 +257,8 @@
     @keyframes drop {
       0% { top: -8%; transform: rotate(0deg); opacity: 0; }
       8% { opacity: 1; }
-      100% { top: 78%; transform: rotate(220deg); opacity: 0.95; }
+      15% { opacity: 1; }
+      100% { top: 46%; transform: rotate(220deg); opacity: 0; }
     }
 
     .open {
@@ -204,8 +269,23 @@
       place-items: center;
       border: 0;
       cursor: pointer;
-      background: linear-gradient(180deg, #43b8f5, #7ed0ff);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 213, 79, 0.2), transparent 40%),
+        linear-gradient(180deg, #14203a, #2a4a7c 55%, #4e73a8);
       color: white;
+    }
+
+    .open-preview {
+      width: min(200px, 55vw);
+      margin: 0 auto 1rem;
+      opacity: 0.9;
+      animation: previewFly 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.35));
+    }
+
+    @keyframes previewFly {
+      0%, 100% { transform: translateX(-12px) translateY(0); }
+      50% { transform: translateX(12px) translateY(-6px); }
     }
     .open.gone { display: none; }
 
@@ -265,28 +345,32 @@
 
     .stage {
       position: relative;
-      z-index: 6;
+      z-index: 10;
       min-height: 100%;
       display: grid;
       place-items: end center;
-      padding: 0 1rem max(1.4rem, env(safe-area-inset-bottom));
+      padding: 0 0.75rem max(0.85rem, env(safe-area-inset-bottom));
+      pointer-events: none;
     }
 
     .card {
       width: min(520px, 100%);
-      margin-bottom: 1.2rem;
-      padding: 0.95rem 1.05rem 1.05rem;
+      margin-bottom: 0.35rem;
+      padding: 0.85rem 0.95rem 0.95rem;
       text-align: center;
-      background: rgba(255,255,255,0.88);
-      border: 4px solid #fff;
-      border-radius: 28px;
-      box-shadow: 0 16px 0 rgba(46, 175, 93, 0.18), 0 18px 40px rgba(22, 50, 79, 0.16);
+      background: #fffef9;
+      border: 3px solid #ffd54f;
+      border-radius: 22px;
+      box-shadow: 0 10px 0 #c62828, 0 16px 36px rgba(0, 0, 0, 0.28);
       opacity: 0;
       transform: translateY(28px) scale(0.94);
+      max-height: min(36vh, 290px);
+      overflow-y: auto;
+      pointer-events: auto;
     }
 
     body.ready .card {
-      animation: popin 0.8s cubic-bezier(0.2, 1.3, 0.3, 1) 2.4s forwards;
+      animation: popin 0.8s cubic-bezier(0.2, 1.3, 0.3, 1) 1.6s forwards;
     }
 
     .kicker {
@@ -342,9 +426,12 @@
     }
 
     @media (max-width: 520px) {
-      .sleigh-track { top: 12%; }
-      .house { transform: scale(0.78); }
-      .house.right { transform: scale(0.7); }
+      .sleigh-track { top: 11%; }
+      .sleigh { width: min(230px, 52vw); }
+      .house { transform: scale(0.72); }
+      .house.right { transform: scale(0.66); }
+      .card { max-height: min(40vh, 300px); font-size: 0.98rem; }
+      .name { font-size: clamp(2.4rem, 11vw, 3.4rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -357,6 +444,17 @@
 <body>
   <button class="open" id="open" type="button" aria-label="Open Caroline's Christmas surprise">
     <div>
+      <div class="open-preview" aria-hidden="true">
+        <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="38" y="34" width="46" height="24" rx="8" fill="#e53935"/>
+          <circle cx="62" cy="24" r="12" fill="#ffe0cc"/>
+          <path d="M50 18 Q62 6 76 18" fill="#e53935"/>
+          <ellipse cx="108" cy="52" rx="14" ry="9" fill="#bcaaa4"/>
+          <circle cx="120" cy="40" r="7" fill="#d7ccc8"/>
+          <ellipse cx="148" cy="50" rx="14" ry="9" fill="#a1887f"/>
+          <circle cx="160" cy="38" r="7" fill="#bcaaa4"/>
+        </svg>
+      </div>
       <div class="present" aria-hidden="true">
         <div class="bow"></div>
         <div class="lid"></div>
@@ -370,7 +468,8 @@
   </button>
 
   <div class="world" aria-hidden="true">
-    <div class="sun"></div>
+    <div class="stars"></div>
+    <div class="moon"></div>
     <div class="cloud c1"></div>
     <div class="cloud c2"></div>
     <div class="cloud c3"></div>
@@ -450,6 +549,13 @@
       <div class="wall"><div class="window"></div><div class="door"></div></div>
     </div>
 
+    <div class="trees" aria-hidden="true">
+      <div class="tree-mini t1"></div>
+      <div class="tree-mini t2"></div>
+      <div class="tree-mini t3"></div>
+      <div class="tree-mini t4"></div>
+    </div>
+
     <div class="hills">
       <div class="hill h-back"></div>
       <div class="hill h-mid"></div>
@@ -517,6 +623,7 @@
     document.getElementById("open").addEventListener("click", () => {
       document.getElementById("open").classList.add("gone");
       document.body.classList.add("ready");
+      seedSnow();
     });
   </script>
 </body>
