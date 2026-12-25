@@ -2,4 +2,6 @@
 
 A small Christmas page for Caroline Köhler.
 
-Open the live GitHub Pages link, tap to turn the lights on, and the wish appears.
+Live site: https://amaning-i.github.io/merry-christmas-caroline/
+
+Tap to turn the lights on, and the wish appears.
