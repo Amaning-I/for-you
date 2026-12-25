@@ -1,7 +1,5 @@
-# Merry Christmas, Caroline
+# For you
 
-A small Christmas page for Caroline Köhler.
+A small page.
 
-Live site: https://amaning-i.github.io/merry-christmas-caroline/
-
-Tap to turn the lights on, and the wish appears.
+Live site: https://amaning-i.github.io/for-you/
